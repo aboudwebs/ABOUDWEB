@@ -112,6 +112,21 @@ export function FirstVisitScratchCard() {
   }, [persist]);
 
   useEffect(() => {
+    const current = giftRef.current;
+    if (!current) return;
+    const remaining = Math.max(0, current.createdAt + DAY_MS - Date.now());
+    const timer = window.setTimeout(() => {
+      const next = createGift();
+      persist(next);
+      setPrizeIndex(next.prizeIndex);
+      setRevealed(false);
+      setFlipped(false);
+      setVisible(true);
+    }, remaining);
+    return () => window.clearTimeout(timer);
+  }, [visible, persist, prizeIndex]);
+
+  useEffect(() => {
     if (!visible || revealed) return;
     const canvas = scratchRef.current;
     const card = cardRef.current;
@@ -160,7 +175,6 @@ export function FirstVisitScratchCard() {
       ctx.fillText("GIFT CARD", rect.width / 2, rect.height / 2 - 7);
       ctx.fillStyle = "rgba(255,255,255,.62)";
       ctx.font = "500 10px Arial, sans-serif";
-      ctx.letterSpacing = "3px";
       ctx.fillText("SCRATCH TO REVEAL", rect.width / 2, rect.height / 2 + 23);
 
       ctx.globalCompositeOperation = "destination-out";
