@@ -18,9 +18,9 @@ const prizes = [
     code: "GIFT-HERO",
   },
   {
-    title: "باقة إطلاق على السوشيال ميديا",
-    description: "باقة دعم لإطلاق مشروعك على منصات التواصل.",
-    code: "GIFT-SOCIAL",
+    title: "خصم 30% على متجر إلكتروني",
+    description: "احصل على خصم 30% عند إنشاء متجرك الإلكتروني معنا.",
+    code: "GIFT-STORE-30",
   },
   {
     title: "خصم 15%",
