@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Gift, Info, RotateCcw, X } from "lucide-react";
 
-const STORAGE_KEY = "aboudweb_gift_scratch_seen_v1";
-const PRIZE_KEY = "aboudweb_gift_scratch_prize_v1";
+const STORAGE_KEY = "aboudweb_gift_scratch_seen_at_v2";
+const PRIZE_KEY = "aboudweb_gift_scratch_prize_v2";
+const REPEAT_AFTER_MS = 24 * 60 * 60 * 1000;
 
 const prizes = [
   {
@@ -52,23 +53,23 @@ export function FirstVisitScratchCard() {
     if (revealedRef.current) return;
     revealedRef.current = true;
     setRevealed(true);
-    localStorage.setItem(STORAGE_KEY, "1");
+    localStorage.setItem(STORAGE_KEY, String(Date.now()));
   }, []);
 
   const close = useCallback(() => {
-    localStorage.setItem(STORAGE_KEY, "1");
+    localStorage.setItem(STORAGE_KEY, String(Date.now()));
     setVisible(false);
   }, []);
 
   useEffect(() => {
     try {
-      if (localStorage.getItem(STORAGE_KEY) === "1") return;
-      const savedPrize = localStorage.getItem(PRIZE_KEY);
-      const selected = savedPrize === null
-        ? choosePrize()
-        : Math.max(0, Math.min(prizes.length - 1, Number(savedPrize) || 0));
+      const lastSeenAt = Number(localStorage.getItem(STORAGE_KEY) || 0);
+      if (lastSeenAt && Date.now() - lastSeenAt < REPEAT_AFTER_MS) return;
+      const selected = choosePrize();
       localStorage.setItem(PRIZE_KEY, String(selected));
       setPrizeIndex(selected);
+      setRevealed(false);
+      revealedRef.current = false;
       setVisible(true);
     } catch {
       setVisible(false);
