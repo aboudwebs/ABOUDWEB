@@ -68,8 +68,6 @@ export function FirstVisitScratchCard() {
         : Math.max(0, Math.min(prizes.length - 1, Number(savedPrize) || 0));
       localStorage.setItem(PRIZE_KEY, String(selected));
       setPrizeIndex(selected);
-      setRevealed(false);
-      revealedRef.current = false;
       setShowBack(false);
       setVisible(true);
     } catch {
@@ -202,7 +200,7 @@ export function FirstVisitScratchCard() {
             <h2>هدية صغيرة إلك</h2>
             <p className="scratch-subtitle">اكشط البطاقة واكتشف شو ربحت</p>
 
-            <div className={`scratch-card-shell ${revealed ? "is-revealed" : ""}`}>
+            <div ref={cardRef} className={`scratch-card-shell ${revealed ? "is-revealed" : ""}`}>
               <div className="scratch-prize">
                 <span className="scratch-prize-label">هديتك من ABOUDWEB</span>
                 <strong>{prize.title}</strong>
