@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import { Gift, Info, X, Copy, Check, RotateCcw } from "lucide-react";
+import { Gift, Info, X, Copy, Check, RotateCcw, MessageCircle } from "lucide-react";
+import { useApp } from "@/context/AppContext";
 
 const STORAGE_KEY = "aboudweb_gift_scratch_state_v3";
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -60,6 +61,7 @@ function createGift(): SavedGift {
 }
 
 export function FirstVisitScratchCard() {
+  const { contactInfo } = useApp();
   const scratchRef = useRef<HTMLCanvasElement>(null);
   const particleRef = useRef<HTMLCanvasElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -350,6 +352,14 @@ export function FirstVisitScratchCard() {
   };
 
   const prize = prizes[prizeIndex];
+  const cleanWhatsapp = (contactInfo.whatsapp_number || "0951708141").replace(/[^0-9]/g, "").replace(/^0/, "963");
+  const whatsappText = encodeURIComponent(
+    `مرحباً ABOUDWEB، ربحت هدية: ${prize.title}
+${prize.description}
+كود الهدية: ${prize.code}
+أرغب باستخدام هديتي، يرجى إرشادي للخطوة التالية.`
+  );
+  const whatsappUrl = `https://wa.me/${cleanWhatsapp}?text=${whatsappText}`;
 
   return (
     <>
@@ -371,10 +381,16 @@ export function FirstVisitScratchCard() {
                   <strong>{prize.title}</strong>
                   <p>{prize.description}</p>
                   {revealed && (
-                    <div className="scratch-code-row" dir="ltr">
-                      <code>{prize.code}</code>
-                      <button type="button" onClick={copyCode} aria-label="نسخ كود الهدية">{copied ? <Check size={16} /> : <Copy size={16} />}</button>
-                    </div>
+                    <>
+                      <div className="scratch-code-row" dir="ltr">
+                        <code>{prize.code}</code>
+                        <button type="button" onClick={copyCode} aria-label="نسخ كود الهدية">{copied ? <Check size={16} /> : <Copy size={16} />}</button>
+                      </div>
+                      <a className="scratch-whatsapp-cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        <MessageCircle size={16} />
+                        <span>تواصل عبر واتساب لاستلام هديتي</span>
+                      </a>
+                    </>
                   )}
                 </div>
                 <div ref={cardRef} className={`scratch-surface ${revealed ? "is-dissolving" : ""}`}>
@@ -395,16 +411,17 @@ export function FirstVisitScratchCard() {
 
               <section className="scratch-face scratch-face-back" aria-label="تعليمات البطاقة">
                 <div className="scratch-back-top"><span>{BRAND}</span><span>GIFT DETAILS</span></div>
-                <h3>كيف تستخدم هديتك؟</h3>
-                <p className="scratch-back-copy">انسخ رمز الهدية من الوجه الأمامي، ثم أرسله إلينا عبر واتساب عند طلب الخدمة. الهدية مرتبطة بهذا المتصفح وتتجدد بعد 24 ساعة.</p>
+                <h3>طريقة استخدام الهدية</h3>
+                <p className="scratch-back-copy">اكشط البطاقة لتظهر جائزتك، ثم اضغط زر واتساب. ستُفتح محادثة معنا برسالة جاهزة تحتوي على اسم الجائزة وكودها. أرسل الرسالة لنبدأ بتفعيل هديتك.</p>
                 <div className="scratch-prize-list">
-                  <span className="scratch-list-title">الهدايا المتاحة</span>
+                  <span className="scratch-list-title">الهدايا المتاحة ونسب الفوز</span>
                   {prizes.map((item) => (
-                    <div className="scratch-prize-option" key={item.code}>
+                    <p className="scratch-prize-line" key={item.code}>
                       <span>{item.title}</span><small>{item.chance}</small>
-                    </div>
+                    </p>
                   ))}
                 </div>
+                <p className="scratch-back-note">كل زائر يحصل على هدية واحدة، وتتجدد فرصته بعد 24 ساعة.</p>
                 <button className="scratch-back-button" type="button" onClick={() => setFlipped(false)}><RotateCcw size={15} /> العودة للبطاقة</button>
                 <div className="scratch-card-bottom"><span>ABOUDWEB</span><span>EST. WITH IDEAS</span></div>
               </section>
