@@ -31,7 +31,16 @@ function choosePrize() {
 function readGift(): SavedGift | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
+    if (!raw) {
+      const legacyTime = Number(localStorage.getItem("aboudweb_gift_scratch_seen_at_v2") || 0);
+      const legacyPrize = Number(localStorage.getItem("aboudweb_gift_scratch_prize_v2"));
+      if (legacyTime && Date.now() - legacyTime < DAY_MS && Number.isInteger(legacyPrize) && legacyPrize >= 0 && legacyPrize < prizes.length) {
+        const migrated: SavedGift = { prizeIndex: legacyPrize, createdAt: legacyTime, paths: [], revealed: false };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+      return null;
+    }
     const value = JSON.parse(raw) as SavedGift;
     if (!Number.isFinite(value.createdAt) || Date.now() - value.createdAt >= DAY_MS) return null;
     if (!Number.isInteger(value.prizeIndex) || value.prizeIndex < 0 || value.prizeIndex >= prizes.length) return null;
