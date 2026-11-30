@@ -76,7 +76,7 @@ export function FirstVisitScratchCard() {
   }, []);
 
   useEffect(() => {
-    if (!visible || revealed || showBack) return;
+    if (!visible || revealed) return;
     const canvas = canvasRef.current;
     const card = cardRef.current;
     if (!canvas || !card) return;
@@ -125,7 +125,7 @@ export function FirstVisitScratchCard() {
     const observer = new ResizeObserver(setupCanvas);
     observer.observe(card);
     return () => observer.disconnect();
-  }, [visible, revealed, showBack]);
+  }, [visible, revealed]);
 
   const scratch = (event: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
