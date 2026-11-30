@@ -103,94 +103,120 @@
 }
 
 
-/* First-visit scratch gift */
-.scratch-modal-backdrop {
+/* Floating flip-and-scratch gift card */
+.scratch-float {
   position: fixed;
-  inset: 0;
+  right: 24px;
+  bottom: 24px;
   z-index: 9999;
-  display: grid;
-  place-items: center;
-  padding: 18px;
-  background: rgba(0, 0, 0, .78);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  animation: scratch-fade-in .25s ease both;
+  width: min(390px, calc(100vw - 32px));
+  perspective: 1400px;
+  animation: scratch-float-in .55s cubic-bezier(.2,.8,.2,1) both;
 }
-.scratch-modal {
+.scratch-card-scene {
   position: relative;
-  width: min(100%, 410px);
-  padding: 30px 24px 22px;
+  width: 100%;
+  height: 390px;
+  perspective: 1400px;
+}
+.scratch-card-3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .75s cubic-bezier(.2,.75,.2,1);
+}
+.scratch-card-scene.show-back .scratch-card-3d {
+  transform: rotateY(180deg);
+}
+.scratch-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 27px 22px 18px;
   overflow: hidden;
   text-align: center;
-  color: #f7f4ed;
-  background: radial-gradient(ellipse at 50% 0%, #24211a 0%, #101010 58%, #090909 100%);
-  border: 1px solid rgba(212, 175, 95, .34);
-  border-radius: 25px;
-  box-shadow: 0 28px 100px rgba(0, 0, 0, .65), inset 0 1px rgba(255,255,255,.07);
-  animation: scratch-pop-in .38s cubic-bezier(.2,.8,.2,1) both;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(255,255,255,.12), transparent 55%),
+    linear-gradient(145deg, #151515 0%, #080808 70%, #030303 100%);
+  border: 1px solid #383838;
+  border-radius: 22px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.52), inset 0 1px rgba(255,255,255,.08);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
-.scratch-close {
+.scratch-back { transform: rotateY(180deg); }
+.scratch-info, .scratch-close, .scratch-back-button {
   position: absolute;
   top: 13px;
-  left: 13px;
   display: grid;
+  place-items: center;
   width: 34px;
   height: 34px;
-  place-items: center;
-  color: #b7b1a4;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.08);
+  color: #d4d4d4;
+  background: rgba(255,255,255,.055);
+  border: 1px solid #343434;
   border-radius: 50%;
   cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
-.scratch-eyebrow {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  color: #d7b76c;
-  font-size: 12px;
-  letter-spacing: .04em;
-}
-.scratch-gift-icon {
-  display: grid;
-  width: 58px;
-  height: 58px;
-  margin: 18px auto 13px;
-  place-items: center;
-  color: #e6c77e;
-  background: linear-gradient(145deg, rgba(214,177,99,.2), rgba(214,177,99,.04));
-  border: 1px solid rgba(214,177,99,.35);
-  border-radius: 18px;
-  box-shadow: 0 10px 35px rgba(198,154,65,.1);
-}
-.scratch-modal h2 {
-  margin: 0;
+.scratch-info { right: 13px; }
+.scratch-close { left: 13px; }
+.scratch-info:hover, .scratch-close:hover, .scratch-back-button:hover {
   color: #fff;
-  font-size: clamp(19px, 5vw, 23px);
-  font-weight: 700;
+  background: rgba(255,255,255,.13);
+  border-color: #666;
 }
-.scratch-intro {
-  margin: 9px 0 22px;
-  color: #aaa49a;
-  font-size: 13px;
+.scratch-back-button {
+  left: 13px;
+  display: flex;
+  width: auto;
+  padding: 0 11px;
+  gap: 6px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 11px;
+}
+.scratch-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #bdbdbd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.scratch-brand svg { color: #fff; }
+.scratch-face h2 {
+  margin: 15px 0 0;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.scratch-subtitle {
+  margin: 5px 0 18px;
+  color: #999;
+  font-size: 12px;
 }
 .scratch-card-shell {
   position: relative;
+  flex: 0 0 166px;
   width: 100%;
-  height: 176px;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(225,190,115,.45);
-  border-radius: 17px;
-  background: linear-gradient(145deg, #302718, #17130c);
-  box-shadow: 0 14px 35px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.12);
-  transform: perspective(900px) rotateX(2deg);
-  transition: transform .35s ease, box-shadow .35s ease;
+  border: 1px solid #555;
+  border-radius: 15px;
+  background: #101010;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.08);
+  transition: border-color .3s ease, box-shadow .3s ease;
 }
 .scratch-card-shell.is-revealed {
-  transform: perspective(900px) rotateX(0) scale(1.015);
-  box-shadow: 0 18px 45px rgba(197,157,77,.16);
+  border-color: #888;
+  box-shadow: 0 14px 36px rgba(255,255,255,.08);
 }
 .scratch-prize {
   position: absolute;
@@ -199,36 +225,36 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 18px;
-  color: #f7e9c5;
+  gap: 8px;
+  padding: 16px;
+  color: #fff;
   background:
-    radial-gradient(circle at 50% 10%, rgba(223,185,104,.19), transparent 60%),
-    linear-gradient(135deg, #2c2417, #15120d);
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.1), transparent 65%),
+    linear-gradient(145deg, #202020, #090909);
 }
 .scratch-prize-label {
-  color: #d8b86f;
-  font-size: 11px;
+  color: #aaa;
+  font-size: 10px;
 }
 .scratch-prize strong {
-  color: #fff4d8;
-  font-size: 23px;
-  line-height: 1.3;
+  color: #fff;
+  font-size: 21px;
+  line-height: 1.4;
 }
 .scratch-prize > span:not(.scratch-prize-label) {
   max-width: 290px;
-  color: #c5b99f;
-  font-size: 12px;
+  color: #aaa;
+  font-size: 11px;
   line-height: 1.7;
 }
 .scratch-prize small {
   margin-top: 2px;
-  padding: 5px 11px;
-  color: #f1d99f;
-  background: rgba(215,183,108,.12);
-  border: 1px dashed rgba(215,183,108,.55);
+  padding: 5px 10px;
+  color: #eee;
+  background: #222;
+  border: 1px dashed #666;
   border-radius: 7px;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: .04em;
 }
 .scratch-canvas {
@@ -240,36 +266,80 @@
   cursor: crosshair;
 }
 .scratch-hint {
-  min-height: 20px;
-  margin: 15px 0 13px;
-  color: #a9a397;
-  font-size: 11px;
+  min-height: 18px;
+  margin: 13px 0 8px;
+  color: #a3a3a3;
+  font-size: 10px;
 }
 .scratch-claim-button {
   width: 100%;
-  min-height: 45px;
-  color: #17130c;
-  background: linear-gradient(110deg, #f1d99f, #c59a4c);
+  min-height: 39px;
+  margin-top: 2px;
+  color: #080808;
+  background: #fff;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 7px 22px rgba(197,154,76,.17);
+  transition: opacity .2s ease, transform .2s ease;
 }
+.scratch-claim-button:hover { opacity: .88; transform: translateY(-1px); }
 .scratch-footer {
   display: block;
-  margin-top: 17px;
-  color: #666158;
-  font-size: 9px;
+  margin-top: auto;
+  padding-top: 9px;
+  color: #666;
+  font-size: 8px;
   letter-spacing: .18em;
 }
-@keyframes scratch-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes scratch-pop-in {
-  from { opacity: 0; transform: translateY(14px) scale(.97); }
+.scratch-prize-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 9px;
+  margin-top: 5px;
+}
+.scratch-prize-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 43px;
+  padding: 8px 12px;
+  color: #eee;
+  background: rgba(255,255,255,.045);
+  border: 1px solid #303030;
+  border-radius: 10px;
+  text-align: right;
+  font-size: 12px;
+}
+.scratch-prize-row small {
+  flex: 0 0 auto;
+  color: #aaa;
+  font-size: 11px;
+}
+.scratch-back-note {
+  margin: 13px 0 0;
+  color: #888;
+  font-size: 10px;
+}
+@keyframes scratch-float-in {
+  from { opacity: 0; transform: translateY(22px) scale(.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+@media (max-width: 600px) {
+  .scratch-float {
+    right: 16px;
+    bottom: 16px;
+    width: min(360px, calc(100vw - 32px));
+    left: 16px;
+    margin-inline: auto;
+  }
+  .scratch-card-scene { height: 380px; }
+  .scratch-face { padding-inline: 18px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .scratch-modal-backdrop, .scratch-modal { animation: none; }
+  .scratch-float, .scratch-card-3d { animation: none; transition: none; }
 }
