@@ -343,3 +343,47 @@
 @media (prefers-reduced-motion: reduce) {
   .scratch-float, .scratch-card-3d { animation: none; transition: none; }
 }
+
+
+/* Persistent gift launcher */
+.scratch-gift-launcher {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  background: linear-gradient(145deg, #242424, #080808);
+  border: 1px solid #555;
+  border-radius: 15px;
+  box-shadow: 0 8px 26px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.1);
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.scratch-gift-launcher:hover {
+  transform: translateY(-2px);
+  border-color: #999;
+  background: linear-gradient(145deg, #333, #111);
+}
+.scratch-gift-launcher-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 1px solid #111;
+  border-radius: 50%;
+}
+@media (max-width: 600px) {
+  .scratch-gift-launcher {
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+}
