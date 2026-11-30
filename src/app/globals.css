@@ -244,8 +244,11 @@
 .scratch-back-copy { max-width: 440px; margin: 0; color: rgba(255,255,255,.62); font-size: clamp(9px, 1.65vw, 12px); line-height: 1.8; }
 .scratch-prize-list { display: grid; gap: 5px; margin-top: 13px; }
 .scratch-list-title { margin-bottom: 2px; color: rgba(255,255,255,.45); font-size: 9px; }
-.scratch-prize-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 9px; color: rgba(255,255,255,.85); background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.07); border-radius: 7px; font-size: clamp(9px, 1.5vw, 11px); }
-.scratch-prize-option small { color: rgba(255,255,255,.45); font-size: 9px; }
+.scratch-prize-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; padding: 2px 0; color: rgba(255,255,255,.82); border-bottom: 1px solid rgba(255,255,255,.08); font-size: clamp(9px, 1.5vw, 11px); line-height: 1.45; }
+.scratch-prize-line small { flex: 0 0 auto; color: rgba(255,255,255,.48); font-size: 9px; }
+.scratch-back-note { margin: 6px 0 0; color: rgba(255,255,255,.43); font-size: 9px; line-height: 1.4; }
+.scratch-whatsapp-cta { position: relative; z-index: 5; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 7px; padding: 9px 15px; color: #101312; background: #e8eee9; border: 1px solid rgba(255,255,255,.65); border-radius: 9px; box-shadow: 0 5px 18px rgba(0,0,0,.2); font-size: clamp(10px, 1.65vw, 12px); font-weight: 800; text-decoration: none; transition: transform .2s, background .2s; }
+.scratch-whatsapp-cta:hover { transform: translateY(-2px); background: #fff; }
 .scratch-back-button { display: flex; align-items: center; justify-content: center; gap: 7px; align-self: flex-start; margin-top: auto; padding: 8px 12px; color: #161719; background: #e6e6e6; border: 0; border-radius: 8px; font: inherit; font-size: 10px; cursor: pointer; }
 .scratch-stage-hint { position: absolute; bottom: 20px; margin: 0; color: rgba(255,255,255,.62); font-size: 11px; text-align: center; }
 @keyframes scratch-stage-in { from { opacity: 0; } to { opacity: 1; } }
@@ -277,7 +280,7 @@
   .scratch-face-back h3 { margin-top: 13px; }
   .scratch-back-copy { line-height: 1.55; }
   .scratch-prize-list { gap: 3px; margin-top: 8px; }
-  .scratch-prize-option { padding: 4px 7px; }
+  .scratch-prize-line { padding: 1px 0; }\n  .scratch-back-note { margin-top: 4px; font-size: 8px; }\n  .scratch-whatsapp-cta { gap: 6px; margin-top: 5px; padding: 7px 10px; font-size: 9px; }
   .scratch-back-button { padding: 6px 9px; }
   .scratch-gift-launcher { top: 98px; right: 14px; width: 44px; height: 44px; }
 }
@@ -286,7 +289,7 @@
   .scratch-stage-hint { bottom: 8px; }
   .scratch-face-back h3 { margin-top: 8px; }
   .scratch-back-copy { font-size: 9px; }
-  .scratch-prize-list { margin-top: 5px; }
+  .scratch-prize-list { margin-top: 5px; }\n  .scratch-back-note { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scratch-stage, .scratch-flipper, .scratch-gift-launcher { animation: none; transition: none; }
