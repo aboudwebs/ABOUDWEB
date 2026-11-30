@@ -97,13 +97,16 @@
 }
 
 /* Keep ordinary sections above the WebGL canvas without changing fixed elements. */
-.home-with-mesh > :not(#mesh-bg):not(header):not(.scratch-float):not(.scratch-gift-launcher) {
+.home-with-mesh > :not(#mesh-bg):not(header):not(.scratch-stage):not(.scratch-gift-launcher) {
   position: relative;
   z-index: 1;
 }
 
-/* Gift UI uses its own fixed positioning and must not be reset by the page stacking rule. */
-.home-with-mesh > .scratch-float,
+/* Gift UI keeps its own fixed layer above page content. */
+.home-with-mesh > .scratch-stage {
+  position: fixed;
+  z-index: 90;
+}
 .home-with-mesh > .scratch-gift-launcher {
   position: fixed;
   z-index: 50;
