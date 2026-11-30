@@ -57,8 +57,24 @@ export function FirstVisitScratchCard() {
   }, []);
 
   const close = useCallback(() => {
-    localStorage.setItem(STORAGE_KEY, String(Date.now()));
     setVisible(false);
+  }, []);
+
+  const openCard = useCallback(() => {
+    try {
+      const savedPrize = localStorage.getItem(PRIZE_KEY);
+      const selected = savedPrize === null
+        ? choosePrize()
+        : Math.max(0, Math.min(prizes.length - 1, Number(savedPrize) || 0));
+      localStorage.setItem(PRIZE_KEY, String(selected));
+      setPrizeIndex(selected);
+      setRevealed(false);
+      revealedRef.current = false;
+      setShowBack(false);
+      setVisible(true);
+    } catch {
+      setVisible(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -67,6 +83,7 @@ export function FirstVisitScratchCard() {
       if (lastSeenAt && Date.now() - lastSeenAt < REPEAT_AFTER_MS) return;
       const selected = choosePrize();
       localStorage.setItem(PRIZE_KEY, String(selected));
+      localStorage.setItem(STORAGE_KEY, String(Date.now()));
       setPrizeIndex(selected);
       setRevealed(false);
       revealedRef.current = false;
@@ -161,11 +178,17 @@ export function FirstVisitScratchCard() {
     if (sampled > 0 && transparent / sampled > 0.43) reveal();
   };
 
-  if (!visible) return null;
   const prize = prizes[prizeIndex];
 
   return (
-    <div className="scratch-float" role="dialog" aria-modal="false" aria-label="بطاقة هدية ABOUDWEB">
+    <>
+      {!visible && (
+        <button className="scratch-gift-launcher" type="button" onClick={openCard} aria-label="افتح بطاقة هديتك">
+          <Gift size={21} />
+          <span className="scratch-gift-launcher-dot" />
+        </button>
+      )}
+      {visible && <div className="scratch-float" role="dialog" aria-modal="false" aria-label="بطاقة هدية ABOUDWEB">
       <div className={`scratch-card-scene ${showBack ? "show-back" : ""}`}>
         <div className="scratch-card-3d">
           <section className="scratch-face scratch-front">
@@ -226,6 +249,7 @@ export function FirstVisitScratchCard() {
           </section>
         </div>
       </div>
-    </div>
+    </div>}
+    </>
   );
 }
