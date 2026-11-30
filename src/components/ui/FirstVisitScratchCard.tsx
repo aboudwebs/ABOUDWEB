@@ -1,37 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Gift, Info, RotateCcw, X } from "lucide-react";
+import type { PointerEvent } from "react";
+import { Gift, X } from "lucide-react";
 
 const STORAGE_KEY = "aboudweb_gift_scratch_seen_at_v2";
 const PRIZE_KEY = "aboudweb_gift_scratch_prize_v2";
 const REPEAT_AFTER_MS = 24 * 60 * 60 * 1000;
 
 const prizes = [
-  {
-    title: "استشارة مجانية",
-    description: "جلسة استشارة وتحليل تقني لمشروعك مجاناً.",
-    code: "GIFT-CONSULT",
-    chance: "45%",
-  },
-  {
-    title: "Hero Section مجاناً",
-    description: "تصميم واجهة رئيسية جذابة لمشروعك دون تكلفة.",
-    code: "GIFT-HERO",
-    chance: "30%",
-  },
-  {
-    title: "خصم 30% على متجر إلكتروني",
-    description: "احصل على خصم 30% عند إنشاء متجرك الإلكتروني معنا.",
-    code: "GIFT-STORE-30",
-    chance: "20%",
-  },
-  {
-    title: "خصم 15%",
-    description: "احصل على خصم 15% على خدمة تختارها.",
-    code: "GIFT-15",
-    chance: "5%",
-  },
+  { title: "استشارة مجانية", description: "جلسة استشارة وتحليل تقني لمشروعك مجاناً.", code: "GIFT-CONSULT" },
+  { title: "Hero Section مجاناً", description: "تصميم واجهة رئيسية جذابة لمشروعك دون تكلفة.", code: "GIFT-HERO" },
+  { title: "خصم 30% على متجر إلكتروني", description: "احصل على خصم 30% عند إنشاء متجرك الإلكتروني معنا.", code: "GIFT-STORE-30" },
+  { title: "خصم 15%", description: "احصل على خصم 15% على خدمة تختارها.", code: "GIFT-15" },
 ];
 
 function choosePrize() {
@@ -46,7 +27,6 @@ export function FirstVisitScratchCard() {
   const revealedRef = useRef(false);
   const [visible, setVisible] = useState(false);
   const [revealed, setRevealed] = useState(false);
-  const [showBack, setShowBack] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(0);
 
   const reveal = useCallback(() => {
@@ -56,9 +36,7 @@ export function FirstVisitScratchCard() {
     localStorage.setItem(STORAGE_KEY, String(Date.now()));
   }, []);
 
-  const close = useCallback(() => {
-    setVisible(false);
-  }, []);
+  const close = useCallback(() => setVisible(false), []);
 
   const openCard = useCallback(() => {
     try {
@@ -68,7 +46,6 @@ export function FirstVisitScratchCard() {
         : Math.max(0, Math.min(prizes.length - 1, Number(savedPrize) || 0));
       localStorage.setItem(PRIZE_KEY, String(selected));
       setPrizeIndex(selected);
-      setShowBack(false);
       setVisible(true);
     } catch {
       setVisible(true);
@@ -108,33 +85,44 @@ export function FirstVisitScratchCard() {
       if (!ctx) return;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-      const gradient = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-      gradient.addColorStop(0, "#303030");
-      gradient.addColorStop(0.5, "#171717");
-      gradient.addColorStop(1, "#080808");
-      ctx.fillStyle = gradient;
+      const metal = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      metal.addColorStop(0, "#f8fafc");
+      metal.addColorStop(.14, "#9ca3af");
+      metal.addColorStop(.28, "#f1f5f9");
+      metal.addColorStop(.48, "#737b86");
+      metal.addColorStop(.66, "#e5e7eb");
+      metal.addColorStop(.82, "#8b929c");
+      metal.addColorStop(1, "#f8fafc");
+      ctx.fillStyle = metal;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      const shine = ctx.createLinearGradient(0, 0, rect.width, 0);
+      shine.addColorStop(0, "rgba(255,255,255,.05)");
+      shine.addColorStop(.5, "rgba(255,255,255,.65)");
+      shine.addColorStop(1, "rgba(20,25,32,.12)");
+      ctx.fillStyle = shine;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
       ctx.save();
-      ctx.globalAlpha = 0.18;
-      ctx.strokeStyle = "#ffffff";
+      ctx.globalAlpha = .18;
+      ctx.strokeStyle = "#fff";
       ctx.lineWidth = 1;
-      for (let i = 0; i < 12; i += 1) {
+      for (let i = -rect.height; i < rect.width + rect.height; i += 22) {
         ctx.beginPath();
-        ctx.moveTo(i * 42 - 30, 0);
-        ctx.lineTo(i * 42 + 80, rect.height);
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i - rect.height, rect.height);
         ctx.stroke();
       }
       ctx.restore();
 
-      ctx.fillStyle = "#ffffff";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = "700 18px Arial";
-      ctx.fillText("اكشط واكتشف هديتك", rect.width / 2, rect.height / 2 - 7);
-      ctx.fillStyle = "#b3b3b3";
-      ctx.font = "12px Arial";
-      ctx.fillText("SCRATCH TO REVEAL", rect.width / 2, rect.height / 2 + 20);
+      ctx.fillStyle = "#20252b";
+      ctx.font = "700 24px Arial";
+      ctx.fillText("اكشط واكتشف هديتك", rect.width / 2, rect.height / 2 - 12);
+      ctx.fillStyle = "#424a54";
+      ctx.font = "600 12px Arial";
+      ctx.fillText("SCRATCH TO REVEAL", rect.width / 2, rect.height / 2 + 22);
     };
 
     setupCanvas();
@@ -143,10 +131,10 @@ export function FirstVisitScratchCard() {
     return () => observer.disconnect();
   }, [visible, revealed]);
 
-  const scratch = (event: React.PointerEvent<HTMLCanvasElement>) => {
+  const scratch = (event: PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || revealedRef.current || showBack) return;
+    if (!canvas || !ctx || revealedRef.current) return;
 
     if (event.type === "pointerdown") {
       drawingRef.current = true;
@@ -155,25 +143,21 @@ export function FirstVisitScratchCard() {
     if (!drawingRef.current) return;
 
     const rect = canvas.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
     ctx.globalCompositeOperation = "destination-out";
     ctx.beginPath();
-    ctx.arc(x, y, 24, 0, Math.PI * 2);
+    ctx.arc(event.clientX - rect.left, event.clientY - rect.top, 34, 0, Math.PI * 2);
     ctx.fill();
 
-    if (event.type === "pointerup" || event.type === "pointercancel") {
-      drawingRef.current = false;
-    }
+    if (event.type === "pointerup" || event.type === "pointercancel") drawingRef.current = false;
 
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let transparent = 0;
     let sampled = 0;
-    for (let i = 3; i < pixels.length; i += 4 * 8) {
+    for (let i = 3; i < pixels.length; i += 32) {
       sampled += 1;
       if (pixels[i] < 30) transparent += 1;
     }
-    if (sampled > 0 && transparent / sampled > 0.43) reveal();
+    if (sampled && transparent / sampled > .43) reveal();
   };
 
   const prize = prizes[prizeIndex];
@@ -182,21 +166,17 @@ export function FirstVisitScratchCard() {
     <>
       {!visible && (
         <button className="scratch-gift-launcher" type="button" onClick={openCard} aria-label="افتح بطاقة هديتك">
-          <Gift size={21} />
+          <Gift size={22} />
           <span className="scratch-gift-launcher-dot" />
         </button>
       )}
-      {visible && <div className="scratch-float" role="dialog" aria-modal="false" aria-label="بطاقة هدية ABOUDWEB">
-      <div className={`scratch-card-scene ${showBack ? "show-back" : ""}`}>
-        <div className="scratch-card-3d">
-          <section className="scratch-face scratch-front">
-            <button className="scratch-info" type="button" onClick={() => setShowBack(true)} aria-label="عرض تفاصيل الجوائز">
-              <Info size={17} />
-            </button>
+      {visible && (
+        <div className="scratch-float" role="dialog" aria-modal="false" aria-label="بطاقة هدية ABOUDWEB">
+          <section className="scratch-card">
             <button className="scratch-close" type="button" onClick={close} aria-label="إغلاق بطاقة الهدية">
-              <X size={17} />
+              <X size={20} />
             </button>
-            <div className="scratch-brand"><Gift size={16} /> ABOUDWEB GIFT</div>
+            <div className="scratch-brand"><Gift size={18} /> ABOUDWEB GIFT</div>
             <h2>هدية صغيرة إلك</h2>
             <p className="scratch-subtitle">اكشط البطاقة واكتشف شو ربحت</p>
 
@@ -215,39 +195,19 @@ export function FirstVisitScratchCard() {
                   onPointerMove={scratch}
                   onPointerUp={scratch}
                   onPointerCancel={scratch}
-                  aria-label="اسحب بإصبعك أو الماوس لمسح طبقة البطاقة وكشف الجائزة"
+                  aria-label="اسحب بإصبعك أو الماوس لمسح الطبقة المعدنية وكشف الجائزة"
                 />
               )}
             </div>
 
             <p className="scratch-hint">
-              {revealed ? "احتفظ برمز الهدية واذكره عند التواصل معنا." : "اسحب على البطاقة لمسح الطبقة وكشف جائزتك"}
+              {revealed ? "احتفظ برمز الهدية واذكره عند التواصل معنا." : "اسحب بإصبعك أو الماوس على الطبقة المعدنية لكشف جائزتك"}
             </p>
             {revealed && <button className="scratch-claim-button" type="button" onClick={close}>احتفظت بهديتي</button>}
             <span className="scratch-footer">A LITTLE GIFT. A BIG IDEA.</span>
           </section>
-
-          <section className="scratch-face scratch-back">
-            <button className="scratch-back-button" type="button" onClick={() => setShowBack(false)} aria-label="العودة للبطاقة">
-              <RotateCcw size={16} /> رجوع
-            </button>
-            <div className="scratch-brand"><Gift size={16} /> ABOUDWEB GIFT</div>
-            <h2>الهدايا المتاحة</h2>
-            <p className="scratch-subtitle">كل بطاقة تحمل فرصة لربح واحدة من هذه الهدايا</p>
-            <div className="scratch-prize-list">
-              {prizes.map((item) => (
-                <div className="scratch-prize-row" key={item.code}>
-                  <span>{item.title}</span>
-                  <small>{item.chance}</small>
-                </div>
-              ))}
-            </div>
-            <p className="scratch-back-note">اكشط وجه البطاقة لتعرف الهدية التي حصلت عليها.</p>
-            <span className="scratch-footer">A LITTLE GIFT. A BIG IDEA.</span>
-          </section>
         </div>
-      </div>
-    </div>}
+      )}
     </>
   );
 }
