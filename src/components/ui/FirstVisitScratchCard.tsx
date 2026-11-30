@@ -63,6 +63,7 @@ export function FirstVisitScratchCard() {
   const [flipped, setFlipped] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(0);
+  const [giftCreatedAt, setGiftCreatedAt] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const persist = useCallback((next: SavedGift) => {
@@ -85,6 +86,7 @@ export function FirstVisitScratchCard() {
       persist(current);
     }
     giftRef.current = current;
+    setGiftCreatedAt(current.createdAt);
     setPrizeIndex(current.prizeIndex);
     setRevealed(current.revealed);
     setFlipped(false);
@@ -104,6 +106,7 @@ export function FirstVisitScratchCard() {
         persist(current);
       }
       giftRef.current = current;
+      setGiftCreatedAt(current.createdAt);
       setPrizeIndex(current.prizeIndex);
       setRevealed(current.revealed);
       setVisible(true);
@@ -112,19 +115,19 @@ export function FirstVisitScratchCard() {
   }, [persist]);
 
   useEffect(() => {
-    const current = giftRef.current;
-    if (!current) return;
-    const remaining = Math.max(0, current.createdAt + DAY_MS - Date.now());
+    if (!giftCreatedAt) return;
+    const remaining = Math.max(0, giftCreatedAt + DAY_MS - Date.now());
     const timer = window.setTimeout(() => {
       const next = createGift();
       persist(next);
+      setGiftCreatedAt(next.createdAt);
       setPrizeIndex(next.prizeIndex);
       setRevealed(false);
       setFlipped(false);
       setVisible(true);
     }, remaining);
     return () => window.clearTimeout(timer);
-  }, [visible, persist, prizeIndex]);
+  }, [giftCreatedAt, persist]);
 
   useEffect(() => {
     if (!visible || revealed) return;
