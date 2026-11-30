@@ -54,8 +54,10 @@ export function FirstVisitScratchCard() {
     try {
       if (localStorage.getItem(STORAGE_KEY) === "1") return;
       const savedPrize = localStorage.getItem(PRIZE_KEY);
+      const roll = Math.random() * 100;
+      const weightedPrize = roll < 45 ? 0 : roll < 75 ? 1 : roll < 95 ? 2 : 3;
       const selected = savedPrize === null
-        ? Math.floor(Math.random() * prizes.length)
+        ? weightedPrize
         : Math.max(0, Math.min(prizes.length - 1, Number(savedPrize) || 0));
       localStorage.setItem(PRIZE_KEY, String(selected));
       setPrizeIndex(selected);
@@ -141,11 +143,12 @@ export function FirstVisitScratchCard() {
 
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let transparent = 0;
-    const total = Math.floor(pixels.length / 4);
-    for (let i = 3; i < pixels.length; i += 4 * 12) {
-      if (pixels[i] < 30) transparent += 12;
+    let sampled = 0;
+    for (let i = 3; i < pixels.length; i += 4 * 8) {
+      sampled += 1;
+      if (pixels[i] < 30) transparent += 1;
     }
-    if (transparent / total > 0.43) reveal();
+    if (sampled > 0 && transparent / sampled > 0.43) reveal();
   };
 
   if (!visible) return null;
