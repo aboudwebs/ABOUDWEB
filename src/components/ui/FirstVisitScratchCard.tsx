@@ -210,7 +210,7 @@ export function FirstVisitScratchCard() {
   }, [visible, revealed]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || revealed) return;
     const canvas = particleRef.current;
     const card = cardRef.current;
     if (!canvas || !card) return;
@@ -257,7 +257,7 @@ export function FirstVisitScratchCard() {
       observer.disconnect();
       ctx.clearRect(0, 0, width, height);
     };
-  }, [visible]);
+  }, [visible, revealed]);
 
   const addDust = (x: number, y: number) => {
     const now = performance.now();
@@ -365,20 +365,18 @@ export function FirstVisitScratchCard() {
                     </div>
                   )}
                 </div>
-                {!revealed && (
-                  <div ref={cardRef} className="scratch-surface">
-                    <canvas
-                      ref={scratchRef}
-                      className="scratch-mask"
-                      onPointerDown={scratch}
-                      onPointerMove={scratch}
-                      onPointerUp={scratch}
-                      onPointerCancel={scratch}
-                      aria-label="اكشط الطبقة السوداء لاكتشاف الهدية"
-                    />
-                    <canvas ref={particleRef} className="scratch-particles" aria-hidden="true" />
-                  </div>
-                )}
+                <div ref={cardRef} className={`scratch-surface ${revealed ? "is-dissolving" : ""}`}>
+                  <canvas
+                    ref={scratchRef}
+                    className="scratch-mask"
+                    onPointerDown={scratch}
+                    onPointerMove={scratch}
+                    onPointerUp={scratch}
+                    onPointerCancel={scratch}
+                    aria-label="اكشط الطبقة السوداء لاكتشاف الهدية"
+                  />
+                  <canvas ref={particleRef} className="scratch-particles" aria-hidden="true" />
+                </div>
                 <div className="scratch-card-bottom"><span>ONE GIFT. ONE DAY.</span><span>{revealed ? (copied ? "COPIED" : "YOUR REWARD") : "SCRATCH TO REVEAL"}</span></div>
                 {revealed && <div className="scratch-revealed-mark">تم الكشف عن هديتك</div>}
               </section>
